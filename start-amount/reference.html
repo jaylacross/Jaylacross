@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your MinerBot in your currency | Jayla Cross</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a note from two people, not a product page. Plain, warm, honest.
+   IDEA: a written quote that reads top to bottom: the bot you picked, its USDT price, the same in AUD, the extra, the total.
+   PICTURE: the picked MinerBot's real art at the top of the quote, then the sum.
+   COLOUR+TYPE: jaylacross.io flat fields: black, bone, deep teal, coral used sparingly; Bricolage Grotesque + Hanken Grotesk.
+   LAYOUT: phone first: short intro → compact bot grid → quote right under it → note → small print. Desktop: grid | sticky quote. */
+:root{color-scheme:light dark;--black:#0B0B0D;--bone:#EFE9DC;--coral:#EE8C73;--teal:#1D3B38;--tealLt:#5FBDB5;
+--bg:light-dark(#F4F2EC,#0B0B0D);--paper:light-dark(#fff,#151517);--ink:light-dark(#0B0B0D,#EFE9DC);--mute:light-dark(#6B625A,#B9B3A6);--line:light-dark(#DDD8CC,#2E2E31);--coralInk:light-dark(#A8472A,#F2A48F);--tealT:light-dark(#1D3B38,#5FBDB5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0;font-weight:700}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.nw{white-space:nowrap}
+.coin{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.3em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.intro{background:var(--black);color:var(--bone);padding:16px 0 clamp(24px,5vw,56px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #2A2A2D;margin-bottom:clamp(22px,5vw,52px)}
+.logo{font:800 18px "Bricolage Grotesque",sans-serif}
+.for{display:flex;align-items:center;gap:8px;font-size:13px;color:#B9B3A6}
+.for img{width:22px;height:22px}
+.igrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:start}
+@media(max-width:860px){.igrid{grid-template-columns:minmax(0,1fr);gap:18px}}
+.intro h1{font-size:clamp(32px,5.6vw,58px);max-width:14ch}
+.intro .lead{margin:12px 0 0;color:#D9D2C3;max-width:52ch;font-size:clamp(16px,1.8vw,18px)}
+.letter{font-size:16px;color:#D9D2C3;border-top:1px solid #3A3A3D;padding-top:18px}
+.letter p{margin:0 0 12px;color:var(--bone);font-size:18px}
+.letter ul{margin:0 0 16px;padding:0 0 0 18px}
+.letter li{margin:0 0 6px}
+.letter li::marker{color:var(--coral)}
+.sig{display:flex;align-items:center;gap:12px}
+.faces{display:flex;flex:none}
+.face{width:46px;height:46px;border-radius:50%;background:var(--teal);display:grid;place-items:center;font:700 17px "Bricolage Grotesque",sans-serif;color:var(--bone);overflow:hidden;border:2px solid var(--black)}
+.face+.face{margin-left:-10px}
+.face img{width:100%;height:100%;object-fit:cover}
+.sig span{font:600 16px "Bricolage Grotesque",sans-serif;color:var(--bone)}
+.sig small{display:block;font:400 14px "Hanken Grotesk",sans-serif;color:#D9D2C3;margin-top:2px}
+.sig.m{display:none}
+@media(max-width:600px){.intro h1{font-size:30px}.intro .lead{font-size:16px}.legal{font-size:13px}.sheet{padding-top:20px}}
+@media(max-width:860px){.letter{display:none}.sig.m{display:flex;border-top:1px solid #3A3A3D;padding-top:14px}}
+.legal{margin:clamp(18px,4vw,40px) 0 0;font-size:13px;color:#C4BDAF;max-width:78ch;border-top:1px solid #2A2A2D;padding-top:12px}
+.legal b{color:var(--bone);font-weight:600}
+</style>
+<header class="intro"><div class="wrap">
+  <div class="top"><div class="logo">Jayla Cross</div><div class="for"><img src="art/aptm.png" alt="">APTM DAO MinerBots</div></div>
+  <div class="igrid">
+    <div>
+      <h1>What amount feels right for you?</h1>
+      <p class="lead">MinerBot prices are in USDT, a digital US dollar. We've done the conversion for you: pick your currency, tap a bot, and see what it really costs.</p>
+    </div>
+    <div class="letter">
+      <p>We've done this ourselves, and we're right here to help you do it too.</p>
+      <ul>
+        <li>Your number in 30 seconds. No maths, no guessing.</li>
+        <li>Not an AI chat or a call centre. You get 1:1 support from us.</li>
+        <li>Help whenever you need it. Just message us in your private Telegram group.</li>
+      </ul>
+      <div class="sig"><div class="faces"><div class="face">J</div><div class="face">R</div></div><span>Jayla &amp; Rick</span></div>
+    </div>
+    <div class="sig m"><div class="faces"><div class="face">J</div><div class="face">R</div></div><span>From Jayla &amp; Rick<small>Not an AI chat or a call centre. 1:1 support from us in your private Telegram group.</small></span></div>
+  </div>
+  <p class="legal"><b>Education, not advice.</b> We're not licensed financial advisers, and this doesn't consider your personal situation. Please do your own research, and feel free to speak with an accountant.</p>
+</div></header>
+
+<style>
+.sheet{padding:clamp(22px,5vw,56px) 0 clamp(36px,5vw,56px)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.sheet h2{font-size:clamp(24px,3vw,32px)}
+.sub2{color:var(--mute);margin:0 0 12px;font-size:14px}
+.stp{margin:18px 0 6px;font-weight:700;font-size:16px}.stp b{color:var(--tealT,#1D3B38)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cur{position:relative;display:flex;align-items:center;gap:12px;margin:0;padding:4px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:15px;font-weight:600}
+.cur select{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:transparent;border:0;min-height:44px;width:100%;cursor:pointer}
+.rule{margin:14px 0 16px;padding:12px 0;border-block:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 6px 10px;cursor:pointer;display:grid;align-content:start;transition:border-color .15s}
+.card:hover{border-color:var(--mute)}
+.card.on{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.card>img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:6px;background:#fff;display:block;margin-bottom:6px}
+.card .nm{font:700 16px "Bricolage Grotesque",sans-serif;padding:0 4px}
+.card .pr{font-size:13px;color:var(--mute);padding:0 4px;white-space:nowrap}
+.card{position:relative}.card .flag{position:absolute;top:10px;left:10px;z-index:1;background:var(--teal);color:var(--bone);font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px}
+.card .lp{display:block;padding:2px 4px 0;border-radius:4px;transition:background-color .6s}.card .lp b{display:block;font-size:15px;white-space:nowrap}.card .lp small{display:block;font-size:13px;color:var(--ink);opacity:.72;line-height:1.25}
+.grid.flash .lp{background:color-mix(in srgb,var(--coral) 30%,transparent)}
+.card .tag{display:none;white-space:nowrap;margin:8px 4px 0;min-height:36px;border:0;border-radius:6px;background:var(--coral);color:var(--black);font-size:13px;font-weight:700;cursor:pointer;padding:0 6px}
+.card .tag .ar::after{content:"→"}@media(max-width:900px){.card .tag .ar::after{content:"↓"}}
+.card .ck{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:none;place-items:center}
+.card.on .ck{display:grid}.card .ck svg{width:14px;height:14px}
+.card.on .tag{display:block}
+.more{margin-top:10px;background:none;border:0;padding:8px 0;font-weight:600;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+#bundles{margin-top:10px}#bundles[hidden]{display:none}
+@media(max-width:520px){.grid{gap:8px}.card .nm{font-size:15px}.card .pr{font-size:12px}}
+</style>
+<main class="sheet"><div class="wrap sgrid">
+  <section>
+    <h2>Work out your number</h2>
+    <p class="stp"><b>1.</b> Choose your currency</p>
+    <label class="cur" for="cur"><span class="sr">Your currency</span><select id="cur"></select></label>
+    <p class="stp"><b>2.</b> Tap a MinerBot to see your total</p>
+    <p class="sub2">Each total includes fees. You can pick more than one.</p>
+    <div class="grid" id="bots"></div>
+    <button class="more" id="moreBtn" type="button">Show larger bundles (75K to 750K USDT)</button>
+    <div class="grid" id="bundles" hidden></div>
+  </section>
+
+<style>
+.quote.ping{box-shadow:0 0 0 3px var(--coral)}
+.quote{transition:box-shadow .3s;position:sticky;top:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;scroll-margin-top:12px}
+@media(max-width:900px){.quote{position:static}}
+.qh{padding:14px 18px;border-bottom:1px solid var(--line);font:700 18px "Bricolage Grotesque",sans-serif}
+.empty{padding:22px 18px;color:var(--mute);margin:0}
+.picked{padding:14px 18px}
+.pk{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center}
+.pk+.pk{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.pk>img{width:60px;height:60px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.pk b{font:700 19px "Bricolage Grotesque",sans-serif;display:block;line-height:1.2}
+.pk small{font-size:16px;font-weight:600;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:2px}
+.qty span{min-width:20px;text-align:center;font-weight:700}
+.qb{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:18px;cursor:pointer}
+.qb:hover{border-color:var(--ink)}
+.rows{padding:0 18px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 0;font-size:16px}
+.row+.row{border-top:1px solid var(--line)}
+.row>span{flex:1;min-width:0}.row>b{flex:none}
+.row small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.row>b,.row summary>b{font:700 21px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+details.row{display:block;border-block:0}
+details.row+*{}
+.fees summary{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;cursor:pointer;list-style:none;min-height:0}
+.fees summary::-webkit-details-marker{display:none}
+.fees u{text-underline-offset:2px}
+.fees[open] u{display:none}
+.fees ul{list-style:none;margin:10px 0 6px;padding:10px 12px;background:var(--bg);border-radius:8px;font-size:14px}
+.fees li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.fees li span:last-child{font-weight:700;white-space:nowrap}
+.fees p{margin:0;font-size:14px;color:var(--mute)}
+.tot{background:var(--teal);color:var(--bone);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px}
+.tot span{font-size:16px;font-weight:600}.tot span small{display:block;font-size:13px;font-weight:400;color:#CFE3DF;margin-top:2px}
+.tot{flex-wrap:wrap}.tot>span{flex:1 1 150px;min-width:0}.tot b{flex:none;margin-left:auto;font:800 clamp(30px,4.6vw,40px)/1 "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.after{padding:16px 18px 18px}
+.safe{font-size:15px;margin:0 0 12px;padding:10px 12px;background:var(--bg);border-radius:8px}
+.comfy{font-size:15px;margin:0 0 14px}
+.btn{width:100%;min-height:52px;border:0;border-radius:8px;background:var(--coral);color:var(--black);font-weight:700;font-size:16px;cursor:pointer}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0;text-align:center}
+</style>
+  <aside class="quote" id="quote" aria-live="polite">
+    <div id="qbody"></div>
+  </aside>
+</div></main>
+
+<style>
+.close{background:var(--teal);color:var(--bone);padding:clamp(30px,5vw,56px) 0}
+.close h2{font-size:clamp(24px,3.4vw,34px);max-width:22ch}
+.close p{margin:10px 0 0;max-width:62ch;color:#D9E6E3}
+</style>
+<section class="close"><div class="wrap">
+  <h2>Found an amount that feels right?</h2>
+  <p>Copy your numbers and send them to us in your private Telegram group, the one we sent you this link in. We'll talk it through with you before you do anything.</p>
+  <p>Your amount is your business, so there's no need to share it in the bigger Self-Custody group.</p>
+</div></section>
+
+<style>
+.faq{padding:clamp(32px,5vw,56px) 0 0}
+.faq h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.faq .list{max-width:760px}
+.qa{border-block:0;margin:0;border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 0;font-weight:600;font-size:16px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font:400 26px/1 "Hanken Grotesk",sans-serif;color:var(--mute);flex:none;width:24px;text-align:center}
+.qa[open] summary::after{content:"−"}
+.qa p{margin:0 0 16px;color:var(--mute);max-width:64ch}
+</style>
+<section class="faq"><div class="wrap">
+  <h2>Questions people ask</h2>
+  <div class="list">
+    <details class="qa"><summary>What is a MinerBot?</summary><p>A MinerBot is a mining tool that rewards you in APTM. You buy it with USDT on the APTM DAO platform. We don't sell them. We hold them ourselves and teach how to plug in safely. We cover how it all works on the call, and you can ask us anything in your private Telegram group.</p></details>
+    <details class="qa"><summary>How much should I start with?</summary><p>We can't tell you that, because we don't know your situation and we're not financial advisers. Our golden rule is to only put in what you'd be okay losing. Starting with the smallest bot is completely fine.</p></details>
+    <details class="qa"><summary>Who holds my money? Do you get it?</summary><p>You hold it. You buy USDT and ETH on your own exchange account, send them to your own wallet, and buy the MinerBot from there. We never hold, touch or receive your money. Never share your seed phrase or passwords with anyone, including us.</p></details>
+    <details class="qa"><summary>Are earnings guaranteed?</summary><p>No. Any earnings estimates on the MinerBot page are for illustration only, and crypto prices can go down as well as up. You could lose the money you put in, which is why the golden rule matters.</p></details>
+    <details class="qa"><summary>What if I make a mistake?</summary><p>It's normal to worry about that, and it's exactly why we walk you through it 1:1 with short video guides, one step at a time. Take your time. If anything looks off, stop and message us in your private Telegram group before you do anything else.</p></details>
+    <details class="qa"><summary>Can I get a refund?</summary><p>There are no refunds on the bot itself, but you can sell it if you don't want it anymore. We don't sell MinerBots. You buy them directly from APTM DAO. We cover this on the call, and you can ask us anything in your private Telegram group.</p></details>
+    <details class="qa"><summary>Is this financial advice?</summary><p>No. We're not financial advisers and we don't hold a financial licence. This is general education based on how we worked out the costs of our own mining tools, and it doesn't take your personal circumstances into account. Always do your own research, and feel free to speak with an accountant first.</p></details>
+    <details class="qa"><summary>Why is the amount in my currency different from the USDT price?</summary><p>USDT is a digital version of the US dollar, so 1 USDT is worth about US$1. Your currency has its own exchange rate with the US dollar. For example, one US dollar costs about A$1.43 right now, so 150 USDT works out to roughly A$215. Nothing is added on top of that conversion except the two small lines below it.</p></details>
+    <details class="qa"><summary>What is USDT?</summary><p>USDT (Tether) is a stablecoin, a digital dollar designed to stay at about US$1. MinerBots are priced in USDT, so that's what you'll pay with.</p></details>
+    <details class="qa"><summary>What's the ETH for?</summary><p>Ethereum charges a small fee, called gas, every time you move your USDT, including bridging it across to Apertum. You pay that fee in ETH. Lately it's usually under US$1, but it can jump on busy days, so we suggest about US$14 (around A$20) to be safe. Any ETH you don't use stays in your wallet.</p></details>
+    <details class="qa"><summary>What's the buffer for?</summary><p>It covers your exchange's buy fee and the flat fees to send your USDT and ETH to your wallet, plus a little room in case the exchange rate moves before you buy. Anything you don't use stays in your account. It's still your money.</p></details>
+    <details class="qa"><summary>Is this the exact amount?</summary><p>It's a close estimate, not an exact quote. Exchange rates and fees move during the day, and MinerBot prices can change, so always check the price on the MinerBot page before you buy.</p></details>
+    <details class="qa"><summary>How are these numbers worked out?</summary><p>We take the USDT price, convert it using today's exchange rate (updated every morning), then add the ETH network fee and a small buffer for exchange fees. Here are the exact numbers we use. You can change them to match your own exchange.</p>
+    <div class="set">
+      <div class="f"><label for="rate">1 USDT in <span id="rcode">AUD</span></label><p class="h">Updated <span id="rupd"></span>. Rates are approximate.</p><div class="in"><span id="rsym">A$</span><input id="rate" type="number" inputmode="decimal" step="0.01" min="0"></div></div>
+      <div class="f"><label for="gas">ETH for the network fee (in USD)</label><p class="h">Usually under US$1 lately; this covers busy days</p><div class="in"><span>US$</span><input id="gas" type="number" inputmode="decimal" step="1" min="0"></div></div>
+      <div class="f"><label for="fee">Exchange buy fee</label><p class="h">e.g. CoinSpot instant buy 1%, market order 0.1%</p><div class="in"><input id="fee" type="number" inputmode="decimal" step="0.1" min="0"><span>%</span></div></div>
+      <div class="f"><label for="wd">Sending fees (in USD)</label><p class="h">Your exchange's flat fee to send USDT and ETH to your wallet</p><div class="in"><span>US$</span><input id="wd" type="number" inputmode="decimal" step="1" min="0"></div></div>
+      <div class="f"><label for="buf">Price wiggle room</label><p class="h">In case the exchange rate moves before you buy</p><div class="in"><input id="buf" type="number" inputmode="decimal" step="0.5" min="0"><span>%</span></div></div>
+    </div>
+    <button class="reset" id="reset" type="button">Reset to defaults</button>
+    </details>
+    <details class="qa"><summary>Can I pick more than one bot?</summary><p>Yes. Tap as many as you like, and use the + and − buttons to change how many of each. Your total adds them all up.</p></details>
+    <details class="qa"><summary>Do I need to share my numbers in the Self-Custody group?</summary><p>No. What you're comfortable with is your own business. Just send your numbers to us in your private Telegram group with Jayla and Rick.</p></details>
+    <details class="qa"><summary>What happens after I send you my numbers?</summary><p>We'll talk it through with you 1:1 and answer any questions. If you decide to go ahead, we'll send you our short step-by-step video guides, one at a time, and walk through the whole process with you. We know it can feel a bit nerve-wracking the first time, so we're there to support you the whole way. There's no pressure either way.</p></details>
+  </div>
+</div></section>
+
+<style>
+.small{padding:24px 0 calc(40px + env(safe-area-inset-bottom))}
+details{border-block:1px solid var(--line);margin-bottom:20px}
+summary{cursor:pointer;font-weight:600;min-height:50px;display:flex;align-items:center;font-size:15px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:4px 0 16px}
+.f label{display:block;font-weight:600;font-size:14px}
+.f .h{font-size:13px;color:var(--mute);margin:2px 0 6px}
+.in{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--paper)}
+.in:focus-within{border-color:var(--ink)}
+.in span{color:var(--mute)}
+.in input{border:0;background:transparent;font:inherit;font-size:16px;font-weight:600;width:100%;min-height:44px;padding:0 6px;outline:0;color:inherit}
+.reset{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:44px;padding:0 14px;font-weight:600;cursor:pointer;margin-bottom:18px}
+.fine{font-size:13px;color:var(--mute);max-width:84ch;margin:0 0 10px}
+.fine b{color:var(--ink);font-weight:600}
+</style>
+<footer class="small"><div class="wrap">
+
+  <p class="fine"><b>Not financial advice.</b> We're not financial advisers and we don't hold a financial services licence. Everything here is general education, based on how we worked out the costs of our own mining tools. It doesn't take into account your objectives, finances or personal circumstances. Always do your own research (DYOR), and feel free to speak with an accountant or a licensed adviser before you decide.</p>
+  <p class="fine">MinerBot prices are as listed on the APTM DAO MinerBot page and can change, so always check the price there before you buy. Exchange rates and fees move, so treat this as a close estimate. Crypto is high risk and you could lose the money you put in. MinerBot images and the APTM logo belong to APTM DAO.</p>
+</div></footer>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--black);color:var(--bone);display:none;align-items:center;gap:12px;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom));border-top:1px solid #2A2A2D}
+.bar img{width:44px;height:44px;border-radius:8px;background:#fff;flex:none}
+.bar .t{flex:1;min-width:0}
+.bar small{display:block;color:#B9B3A6;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar b{font:800 21px "Bricolage Grotesque",sans-serif}
+.bar button{min-height:44px;border:1px solid #3A3A3D;border-radius:8px;background:transparent;color:var(--bone);font-weight:600;padding:0 14px;cursor:pointer;flex:none}
+@media(max-width:900px){body.has.away .bar{display:flex}body.has .small{padding-bottom:100px}}
+</style>
+<div class="bar"><img id="barImg" alt=""><div class="t"><small id="barFor"></small><b id="barTotal">A$0</b></div><button type="button" id="barBtn">See breakdown</button></div>
+
+<script>
+{
+const ITEMS=[
+ {id:'mb1',n:'MB1',p:150,g:'bots',tag:'Smallest'},{id:'mb2',n:'MB2',p:750,g:'bots'},{id:'mb3',n:'MB3',p:1875,g:'bots'},
+ {id:'mb4',n:'MB4',p:4500,g:'bots'},{id:'mb5',n:'MB5',p:6750,g:'bots'},{id:'mb6',n:'MB6',p:14250,g:'bots'},
+ {id:'bundle-75k',n:'75K Bundle',p:75000,g:'bundles'},{id:'bundle-187k',n:'187.5K Bundle',p:187500,g:'bundles'},
+ {id:'bundle-375k',n:'375K Bundle',p:375000,g:'bundles'},{id:'bundle-750k',n:'750K Bundle',p:750000,g:'bundles'}];
+/*RATES*/const RATES={AUD:1.43,USD:1,GBP:0.75,EUR:0.86,NZD:1.66,CAD:1.40,PHP:61.6,updated:'7 Dec 2026'};/*END RATES*/
+const CUR={AUD:{s:'A$',n:'Aussie dollars',l:'Australian dollars (AUD)'},USD:{s:'US$',n:'US dollars',l:'US dollars (USD)'},
+ GBP:{s:'£',n:'British pounds',l:'British pounds (GBP)'},EUR:{s:'€',n:'euros',l:'Euros (EUR)'},
+ NZD:{s:'NZ$',n:'NZ dollars',l:'New Zealand dollars (NZD)'},CAD:{s:'C$',n:'Canadian dollars',l:'Canadian dollars (CAD)'},
+ PHP:{s:'₱',n:'Philippine pesos',l:'Philippine pesos (PHP)'}};
+for(const k in CUR)CUR[k].r=RATES[k];
+let cur='AUD';
+try{const sv=localStorage.getItem('jc-cur');if(sv&&CUR[sv])cur=sv;else{const rg=(navigator.language||'').split('-')[1];const m={AU:'AUD',US:'USD',GB:'GBP',NZ:'NZD',CA:'CAD',PH:'PHP',IE:'EUR',DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',NL:'EUR'};if(rg&&m[rg])cur=m[rg]}}catch(_){}
+const DEF={rate:1.43,gas:14,fee:1,wd:7,buf:1};
+const q={};ITEMS.forEach(i=>q[i.id]=0);
+const $=id=>document.getElementById(id);
+const ins=['rate','gas','fee','wd','buf'];const S={};
+const num=v=>{const x=parseFloat(v);return isFinite(x)&&x>=0?x:0};
+const fmt=v=>Math.round(v).toLocaleString('en-AU');
+const aud=v=>CUR[cur].s+fmt(v);
+const usdt=v=>v.toLocaleString('en-AU')+' USDT';
+const COIN='<img class="coin" src="art/usdt.png" alt="">';
+const narrow=()=>matchMedia('(max-width:900px)').matches;
+
+['bots','bundles'].forEach(g=>{
+ $(g).innerHTML=ITEMS.filter(i=>i.g===g).map(i=>`<div class="card" id="c-${i.id}" role="button" tabindex="0" data-pick="${i.id}" aria-pressed="false">
+  ${i.tag?`<span class="flag">${i.tag}</span>`:''}<img src="art/${i.id}.webp" alt="${i.n} MinerBot" width="320" height="320" loading="lazy">
+  <span class="nm">${i.n}</span><span class="pr">${COIN}${i.p.toLocaleString('en-AU')} USDT</span><span class="lp" data-lp="${i.id}"></span><button class="tag" type="button" data-bd>Breakdown <span class="ar"></span></button><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+ </div>`).join('')});
+
+function allIn(u){const forU=u*S.rate,gas=S.gas*S.rate;return forU+gas+(forU+gas)*S.fee/100+S.wd*S.rate+forU*S.buf/100}
+function calc(){
+ ins.forEach(k=>S[k]=num($(k).value));
+ const u=ITEMS.reduce((s,i)=>s+i.p*q[i.id],0);
+ const forU=u*S.rate,gas=u?S.gas*S.rate:0;
+ const buf=u?(forU+gas)*S.fee/100+S.wd*S.rate+forU*S.buf/100:0;
+ return {u,forU,gas,buf,total:forU+gas+buf};
+}
+function render(){
+ const r=calc();const chosen=ITEMS.filter(i=>q[i.id]);
+ ITEMS.forEach(i=>{const c=$('c-'+i.id);c.classList.toggle('on',q[i.id]>0);c.setAttribute('aria-pressed',q[i.id]>0);
+  document.querySelector(`[data-lp="${i.id}"]`).innerHTML=`<b>${aud(allIn(i.p))}</b><small>total incl. fees</small>`});
+ document.body.classList.toggle('has',r.u>0);
+ if(!r.u){$('qbody').innerHTML=`<p class="empty">Tap a MinerBot to see what it costs in ${CUR[cur].n}, step by step.</p>`;return}
+ const names=chosen.map(i=>(q[i.id]>1?q[i.id]+' × ':'')+i.n).join(' + ');
+ $('barImg').src='art/'+chosen[chosen.length-1].id+'.webp';
+ $('barFor').textContent=names+' · total in '+cur;
+ $('barTotal').textContent=aud(r.total);
+ $('qbody').innerHTML=`
+  <div class="picked">${chosen.map(i=>`<div class="pk"><img src="art/${i.id}.webp" alt=""><div><b>${i.n}</b><small>${COIN}${usdt(i.p)}</small></div>
+   <div class="qty"><button class="qb" type="button" data-d="-1" data-i="${i.id}" aria-label="One less ${i.n}">−</button><span>${q[i.id]}</span><button class="qb" type="button" data-d="1" data-i="${i.id}" aria-label="One more ${i.n}">+</button></div></div>`).join('')}</div>
+  <div class="rows">
+   <div class="row"><span>In ${CUR[cur].n}<small>1 USDT ≈ ${CUR[cur].s}${S.rate<10?S.rate.toFixed(2):S.rate.toFixed(1)} · rate updated ${RATES.updated.replace(/ \d{4}$/,'')}</small></span><b>${aud(r.forU)}</b></div>
+   <div class="row"><span>ETH for the network fee<small>A small crypto fee to move your money</small></span><b>${aud(r.gas)}</b></div>
+   <div class="row"><span>Buffer<small>Covers your exchange's fees</small></span><b>${aud(r.buf)}</b></div>
+  </div>
+  <div class="tot"><span>Total to have ready<small>in your bank, to put into your exchange</small></span><b>${aud(r.total)}</b></div>
+  <div class="after">
+   <p class="safe"><b>Your money stays yours.</b> You buy this yourself on your own exchange account. We never hold or touch your money.</p>
+   <p class="comfy"><b>Golden rule:</b> only put in what you'd be okay losing. Starting small is totally fine.</p>
+   <button class="btn" id="copy" type="button">Copy my numbers</button>
+   <p class="hint">Then send them to us in your private Telegram group.</p>
+  </div>`;
+}
+function summary(){
+ const r=calc();
+ const list=ITEMS.filter(i=>q[i.id]).map(i=>`${q[i.id]} × ${i.n} (${usdt(i.p*q[i.id])})`).join('\n');
+ return `My MinerBot numbers\n${list}\n\nMinerBot price: ${usdt(r.u)}\nIn ${CUR[cur].n}: ${aud(r.forU)}\nETH for the network fee: ${aud(r.gas)}\nBuffer: ${aud(r.buf)}\n\nTotal in ${cur}: about ${aud(r.total)}`;
+}
+const showBundles=()=>{$('bundles').hidden=false;$('moreBtn').hidden=true};
+function pick(id){
+ const first=!ITEMS.some(i=>q[i.id]);
+ q[id]=q[id]?0:1;render();
+ if(first&&q[id]&&narrow()){const qe=$('quote'),b=qe.getBoundingClientRect();if(b.top>innerHeight*.55)qe.scrollIntoView({behavior:'smooth',block:'start'})}
+}
+function setDefaults(){ins.forEach(k=>$(k).value=k==='rate'?CUR[cur].r:DEF[k])}
+const sel=$('cur');sel.innerHTML=Object.keys(CUR).map(k=>`<option value="${k}">${CUR[k].l}</option>`).join('');sel.value=cur;
+function setCur(c){cur=c;$('rate').value=CUR[c].r;$('rcode').textContent=c;$('rsym').textContent=CUR[c].s;try{localStorage.setItem('jc-cur',c)}catch(_){}render();
+ for(const g of document.querySelectorAll('.grid')){g.classList.add('flash');setTimeout(()=>g.classList.remove('flash'),700)}}
+sel.addEventListener('change',()=>setCur(sel.value));
+setDefaults();$('rupd').textContent=RATES.updated;$('rcode').textContent=cur;$('rsym').textContent=CUR[cur].s;
+const h=location.hash.slice(1);if(h in q){q[h]=1;if(h.startsWith('bundle'))showBundles()}
+document.addEventListener('click',async e=>{
+ const qb=e.target.closest('.qb');
+ if(qb){const id=qb.dataset.i;q[id]=Math.max(0,Math.min(99,q[id]+ +qb.dataset.d));render();return}
+ if(e.target.closest('[data-bd]')){$('quote').scrollIntoView({behavior:'smooth',block:'start'});const qe=$('quote');qe.classList.add('ping');setTimeout(()=>qe.classList.remove('ping'),900);return}
+ const c=e.target.closest('[data-pick]');if(c){pick(c.dataset.pick);return}
+ const b=e.target.closest('#copy');
+ if(b){try{await navigator.clipboard.writeText(summary());b.textContent='Copied. Paste it in your private group with us'}catch(_){b.textContent='Copy blocked here. Screenshot it instead'}
+  setTimeout(()=>{if(document.body.contains(b))b.textContent='Copy my numbers'},2600)}
+});
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('[data-pick]');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(c.dataset.pick)}});
+$('moreBtn').addEventListener('click',showBundles);
+$('barBtn').addEventListener('click',()=>$('quote').scrollIntoView({behavior:'smooth',block:'start'}));
+ins.forEach(k=>$(k).addEventListener('input',render));
+$('reset').addEventListener('click',()=>{setDefaults();render()});
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id in q){for(const k in q)q[k]=0;q[id]=1;if(id.startsWith('bundle'))showBundles();render()}});
+const io=new IntersectionObserver(es=>{for(const x of es)document.body.classList.toggle('away',!x.isIntersecting)});
+io.observe($('quote'));
+render();
+}
+</script>
+</body>
+</html>
